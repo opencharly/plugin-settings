@@ -38,7 +38,7 @@ func NewProvider() pb.ProviderServer { return &provider{} }
 // with the threaded in-proc reverse channel) — plus this plugin's OWN self-contained doc schema
 // (schema/settings.cue) served over Describe, via sdk.NewMeta: there is NO schema-less plugin.
 func NewMeta() pb.PluginMetaServer {
-	return sdk.NewMeta("2026.181.0001",
+	return sdk.NewMeta(
 		[]sdk.ProvidedCapability{{Class: "command", Word: "settings"}},
 		schemaFS)
 }
